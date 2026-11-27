@@ -1,0 +1,265 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Customize CMS — Portfolio</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/style.css" />
+  <link rel="stylesheet" href="css/customize.css" />
+</head>
+<body data-page="customize">
+  <header class="site-header">
+    <div class="header-inner">
+      <a href="index.html" class="brand">
+        <span class="monogram" id="brand-monogram">RR</span>
+        <span class="site-title" id="brand-title">Rajarshi Roy</span>
+      </a>
+
+      <button type="button" class="mobile-menu-btn" id="mobile-menu-btn" aria-label="Toggle navigation" aria-expanded="false">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <line x1="3" y1="6" x2="21" y2="6"></line>
+          <line x1="3" y1="12" x2="21" y2="12"></line>
+          <line x1="3" y1="18" x2="21" y2="18"></line>
+        </svg>
+      </button>
+
+      <nav aria-label="Main navigation">
+        <ul class="nav-links" id="nav-links">
+          <li><a href="index.html" class="nav-link">Home</a></li>
+          <li><a href="about.html" class="nav-link">About</a></li>
+          <li><a href="projects.html" class="nav-link">Project Page</a></li>
+          <li><a href="career.html" class="nav-link">Career Map</a></li>
+          <li id="nav-customize-item" class="hidden">
+            <a href="customize.html" class="nav-link admin-pill active">Customize</a>
+          </li>
+          <li>
+            <button type="button" class="nav-auth-btn" id="nav-auth-btn">Logout</button>
+          </li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Auth Verification Loading State (hides CMS until ADMIN_EMAIL is verified) -->
+  <div class="cms-guard-loading" id="cms-guard-loading">
+    <div class="spinner" aria-hidden="true"></div>
+    <p>Verifying administrator session...</p>
+  </div>
+
+  <!-- Protected CMS Workspace -->
+  <main class="hidden" id="cms-workspace">
+    <form id="cms-form">
+      <!-- Sticky Top Publish Bar -->
+      <div class="cms-sticky-bar">
+        <div class="container cms-sticky-inner">
+          <div class="cms-title-group">
+            <h1>Portfolio Live CMS</h1>
+            <p id="cms-admin-email">Authorized Administrator</p>
+          </div>
+          <div class="cms-actions">
+            <a href="index.html" class="btn btn-outline">View Live Site</a>
+            <button type="submit" class="btn btn-primary publish-btn">Publish</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="container">
+        <!-- Page Tabs -->
+        <div class="cms-tabs" role="tablist" aria-label="Portfolio sections">
+          <button type="button" class="cms-tab-btn active" role="tab" data-tab="tab-general">General &amp; Nav</button>
+          <button type="button" class="cms-tab-btn" role="tab" data-tab="tab-home">Home Page</button>
+          <button type="button" class="cms-tab-btn" role="tab" data-tab="tab-about">About Page</button>
+          <button type="button" class="cms-tab-btn" role="tab" data-tab="tab-projects">Projects Page</button>
+          <button type="button" class="cms-tab-btn" role="tab" data-tab="tab-career">Career Map</button>
+        </div>
+
+        <!-- TAB 1: General & Nav -->
+        <section class="cms-tab-panel active" id="tab-general">
+          <div class="cms-card">
+            <div class="cms-card-header">
+              <h2>Header Branding &amp; Footer</h2>
+            </div>
+            <div class="cms-grid-2">
+              <div class="form-group">
+                <label for="gen-monogram">Monogram Initials</label>
+                <input type="text" id="gen-monogram" class="form-control" maxlength="4" required />
+              </div>
+              <div class="form-group">
+                <label for="gen-site-title">Site Title</label>
+                <input type="text" id="gen-site-title" class="form-control" required />
+              </div>
+              <div class="form-group">
+                <label for="gen-footer-heading">Footer Heading</label>
+                <input type="text" id="gen-footer-heading" class="form-control" required />
+              </div>
+              <div class="form-group">
+                <label for="gen-copyright">Copyright Line</label>
+                <input type="text" id="gen-copyright" class="form-control" required />
+              </div>
+            </div>
+          </div>
+
+          <div class="cms-card">
+            <div class="cms-card-header">
+              <h2>Stay in Touch Links</h2>
+            </div>
+            <div class="cms-grid-2">
+              <div class="form-group">
+                <label for="gen-phone">Phone Number</label>
+                <input type="text" id="gen-phone" class="form-control" />
+              </div>
+              <div class="form-group">
+                <label for="gen-email">Contact Email</label>
+                <input type="email" id="gen-email" class="form-control" />
+              </div>
+              <div class="form-group">
+                <label for="gen-linkedin">LinkedIn URL</label>
+                <input type="url" id="gen-linkedin" class="form-control" />
+              </div>
+              <div class="form-group">
+                <label for="gen-social">GitHub or Facebook URL</label>
+                <input type="url" id="gen-social" class="form-control" />
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- TAB 2: Home Page -->
+        <section class="cms-tab-panel" id="tab-home">
+          <div class="cms-card">
+            <div class="cms-card-header">
+              <h2>Hero Section</h2>
+            </div>
+            <div class="form-group">
+              <label for="home-name">Display Name (used in "I’m [Name],")</label>
+              <input type="text" id="home-name" class="form-control" required />
+            </div>
+            <div id="home-photo-uploader"></div>
+            <div class="form-group">
+              <label for="home-bio">Italicized Bio Statement</label>
+              <textarea id="home-bio" class="form-control" required></textarea>
+            </div>
+          </div>
+
+          <div class="cms-card">
+            <div class="cms-card-header">
+              <h2>Highlights of My Work</h2>
+              <button type="button" class="btn btn-sm btn-outline" id="add-highlight-btn">+ Add Item</button>
+            </div>
+            <div class="form-group">
+              <label for="home-highlights-heading">Section Heading</label>
+              <input type="text" id="home-highlights-heading" class="form-control" required />
+            </div>
+            <div class="repeatable-list" id="cms-highlights-list"></div>
+          </div>
+        </section>
+
+        <!-- TAB 3: About Page -->
+        <section class="cms-tab-panel" id="tab-about">
+          <div class="cms-card">
+            <div class="cms-card-header">
+              <h2>Page Intro &amp; Short Bio</h2>
+            </div>
+            <div class="form-group">
+              <label for="about-subtitle-input">Page Subtitle</label>
+              <input type="text" id="about-subtitle-input" class="form-control" />
+            </div>
+            <div class="form-group">
+              <label for="about-short-bio-input">Short Bio (Italicized Summary)</label>
+              <textarea id="about-short-bio-input" class="form-control" required></textarea>
+            </div>
+          </div>
+
+          <div class="cms-card">
+            <div class="cms-card-header">
+              <h2>Education</h2>
+              <button type="button" class="btn btn-sm btn-outline" id="add-education-btn">+ Add Item</button>
+            </div>
+            <div class="repeatable-list" id="cms-education-list"></div>
+          </div>
+
+          <div class="cms-card">
+            <div class="cms-card-header">
+              <h2>Technical Skills</h2>
+              <button type="button" class="btn btn-sm btn-outline" id="add-skill-btn">+ Add Item</button>
+            </div>
+            <div class="repeatable-list" id="cms-skills-list"></div>
+          </div>
+
+          <div class="cms-card">
+            <div class="cms-card-header">
+              <h2>Languages</h2>
+              <button type="button" class="btn btn-sm btn-outline" id="add-language-btn">+ Add Item</button>
+            </div>
+            <div class="repeatable-list" id="cms-languages-list"></div>
+          </div>
+        </section>
+
+        <!-- TAB 4: Projects Page -->
+        <section class="cms-tab-panel" id="tab-projects">
+          <div class="cms-card">
+            <div class="cms-card-header">
+              <h2>Projects Header</h2>
+            </div>
+            <div class="form-group">
+              <label for="projects-subtitle-input">Page Subtitle</label>
+              <input type="text" id="projects-subtitle-input" class="form-control" />
+            </div>
+          </div>
+
+          <div class="cms-card">
+            <div class="cms-card-header">
+              <h2>Main Projects</h2>
+              <button type="button" class="btn btn-sm btn-outline" id="add-main-project-btn">+ Add Item</button>
+            </div>
+            <div class="repeatable-list" id="cms-main-projects-list"></div>
+          </div>
+
+          <div class="cms-card">
+            <div class="cms-card-header">
+              <h2>Upcoming Projects</h2>
+              <button type="button" class="btn btn-sm btn-outline" id="add-upcoming-project-btn">+ Add Item</button>
+            </div>
+            <div class="repeatable-list" id="cms-upcoming-projects-list"></div>
+          </div>
+        </section>
+
+        <!-- TAB 5: Career Map -->
+        <section class="cms-tab-panel" id="tab-career">
+          <div class="cms-card">
+            <div class="cms-card-header">
+              <h2>Career Map Header</h2>
+            </div>
+            <div class="form-group">
+              <label for="career-subtitle-input">Page Subtitle</label>
+              <input type="text" id="career-subtitle-input" class="form-control" />
+            </div>
+          </div>
+
+          <div class="cms-card">
+            <div class="cms-card-header">
+              <h2>Career Milestones</h2>
+              <button type="button" class="btn btn-sm btn-outline" id="add-career-btn">+ Add Item</button>
+            </div>
+            <div class="repeatable-list" id="cms-career-list"></div>
+          </div>
+        </section>
+
+        <!-- Bottom Publish Bar -->
+        <div class="cms-bottom-bar">
+          <button type="submit" class="btn btn-primary publish-btn">Publish</button>
+        </div>
+      </div>
+    </form>
+  </main>
+
+  <div id="cms-toast" class="toast" role="status" aria-live="polite"></div>
+
+  <script type="module" src="js/auth-guard.js"></script>
+  <script type="module" src="js/renderer.js"></script>
+  <script type="module" src="js/customize.js"></script>
+</body>
+</html>

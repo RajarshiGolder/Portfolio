@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Admin Login — Portfolio</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body data-page="login">
+  <header class="site-header">
+    <div class="header-inner">
+      <a href="index.html" class="brand">
+        <span class="monogram" id="brand-monogram">RR</span>
+        <span class="site-title" id="brand-title">Rajarshi Roy</span>
+      </a>
+
+      <button type="button" class="mobile-menu-btn" id="mobile-menu-btn" aria-label="Toggle navigation" aria-expanded="false">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <line x1="3" y1="6" x2="21" y2="6"></line>
+          <line x1="3" y1="12" x2="21" y2="12"></line>
+          <line x1="3" y1="18" x2="21" y2="18"></line>
+        </svg>
+      </button>
+
+      <nav aria-label="Main navigation">
+        <ul class="nav-links" id="nav-links">
+          <li><a href="index.html" class="nav-link">Home</a></li>
+          <li><a href="about.html" class="nav-link">About</a></li>
+          <li><a href="projects.html" class="nav-link">Project Page</a></li>
+          <li><a href="career.html" class="nav-link">Career Map</a></li>
+          <li id="nav-customize-item" class="hidden">
+            <a href="customize.html" class="nav-link admin-pill">Customize</a>
+          </li>
+          <li>
+            <button type="button" class="nav-auth-btn" id="nav-auth-btn">Admin Login</button>
+          </li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main class="login-main">
+    <section class="login-card" aria-labelledby="login-heading">
+      <h1 id="login-heading">Admin Login</h1>
+      <p class="login-subtitle">Sign in with your authorized administrator account to edit live portfolio content.</p>
+
+      <div id="login-alert" class="alert hidden" role="alert"></div>
+
+      <form id="login-form">
+        <div class="form-group">
+          <label for="login-email">Email Address</label>
+          <input
+            type="email"
+            id="login-email"
+            class="form-control"
+            placeholder="admin@example.com"
+            autocomplete="email"
+            required
+          />
+        </div>
+
+        <div class="form-group">
+          <label for="login-password">Password</label>
+          <input
+            type="password"
+            id="login-password"
+            class="form-control"
+            placeholder="Enter your password"
+            autocomplete="current-password"
+            required
+          />
+        </div>
+
+        <button type="submit" class="btn btn-primary btn-full" id="email-login-btn">
+          Sign In with Email
+        </button>
+      </form>
+
+      <div class="divider-or"><span>OR</span></div>
+
+      <button type="button" class="btn btn-outline btn-full" id="google-login-btn">
+        <svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true">
+          <path fill="#4285F4" d="M23.745 12.27c0-.7-.06-1.4-.19-2.07H12v4.51h6.6c-.29 1.52-1.14 2.82-2.4 3.68v3.05h3.88c2.27-2.09 3.665-5.17 3.665-9.17z"/>
+          <path fill="#34A853" d="M12 24c3.3 0 6.08-1.09 8.1-2.96l-3.88-3.05c-1.09.73-2.48 1.16-4.22 1.16-3.24 0-5.99-2.19-6.97-5.13H1.04v3.14C3.05 21.14 7.21 24 12 24z"/>
+          <path fill="#FBBC05" d="M5.03 14.02c-.25-.73-.39-1.52-.39-2.32s.14-1.59.39-2.32V6.24H1.04C.38 7.56 0 9.04 0 11.7s.38 4.14 1.04 5.46l3.99-3.14z"/>
+          <path fill="#EA4335" d="M12 4.65c1.8 0 3.41.62 4.68 1.83l3.51-3.51C18.07 1.19 15.3 0 12 0 7.21 0 3.05 2.86 1.04 6.24l3.99 3.14c.98-2.94 3.73-4.73 6.97-4.73z"/>
+        </svg>
+        Continue with Google
+      </button>
+    </section>
+  </main>
+
+  <script type="module" src="js/auth-guard.js"></script>
+  <script type="module" src="js/renderer.js"></script>
+  <script type="module">
+    import {
+      auth,
+      ADMIN_EMAIL,
+      onAuthStateChanged,
+      signInWithEmailAndPassword,
+      signInWithPopup,
+      GoogleAuthProvider,
+      signOut
+    } from "./js/firebase-config.js";
+    import { isAdminUser } from "./js/auth-guard.js";
+
+    const loginForm = document.getElementById("login-form");
+    const emailInput = document.getElementById("login-email");
+    const passwordInput = document.getElementById("login-password");
+    const emailBtn = document.getElementById("email-login-btn");
+    const googleBtn = document.getElementById("google-login-btn");
+    const alertBox = document.getElementById("login-alert");
+
+    function showAlert(message, type = "error") {
+      alertBox.textContent = message;
+      alertBox.className = `alert alert-${type}`;
+    }
+
+    function clearAlert() {
+      alertBox.className = "alert hidden";
+      alertBox.textContent = "";
+    }
+
+    async function handlePostLogin(user) {
+      if (isAdminUser(user)) {
+        window.location.replace("customize.html");
+      } else {
+        await signOut(auth);
+        showAlert(
+          `Access denied: "${user.email}" is not authorized as an administrator. Only ${ADMIN_EMAIL} can access Customize.`,
+          "error"
+        );
+      }
+    }
+
+    onAuthStateChanged(auth, (user) => {
+      if (user && isAdminUser(user)) {
+        window.location.replace("customize.html");
+      }
+    });
+
+    loginForm.addEventListener("submit", async (e) => {
+      e.preventDefault();
+      clearAlert();
+      emailBtn.disabled = true;
+      emailBtn.textContent = "Signing in...";
+
+      try {
+        const cred = await signInWithEmailAndPassword(
+          auth,
+          emailInput.value.trim(),
+          passwordInput.value
+        );
+        await handlePostLogin(cred.user);
+      } catch (err) {
+        const msg = err?.code === "auth/invalid-credential"
+          ? "Invalid email or password. Please try again."
+          : err?.message || "Authentication failed.";
+        showAlert(msg, "error");
+      } finally {
+        emailBtn.disabled = false;
+        emailBtn.textContent = "Sign In with Email";
+      }
+    });
+
+    googleBtn.addEventListener("click", async () => {
+      clearAlert();
+      googleBtn.disabled = true;
+      try {
+        const provider = new GoogleAuthProvider();
+        const cred = await signInWithPopup(auth, provider);
+        await handlePostLogin(cred.user);
+      } catch (err) {
+        showAlert(err?.message || "Google Sign-In failed.", "error");
+      } finally {
+        googleBtn.disabled = false;
+      }
+    });
+  </script>
+</body>
+</html>
